@@ -56,6 +56,12 @@
             bindings = <&kp DOUBLE_QUOTES &kp SPACE>;
         };
 
+        m_tilde: m_tilde {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp TILDE &kp SPACE>;
+        };
+
         m_squote: m_squote {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -106,6 +112,15 @@
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
 
+        // e (no ctrl) and € (ctrl)
+        e_euro: e_euro {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp E>, <&kp RA(N5)>;
+
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+
         // . (no shift) and : (shift)
 
         dot_colon: dot_colon {
@@ -141,7 +156,7 @@
         qt: qt {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&dquote>, <&kp CARET>;
+            bindings = <&dquote>, <&m_tilde>;
 
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
@@ -193,7 +208,7 @@
         layer0 {
             bindings = <
 &kp ESC           &kp N1    &kp N2        &kp N3     &kp N4  &kp N5    &kp UP_ARROW     &kp N6  &kp N7    &kp N8     &kp N9      &kp N0         &kp DELETE
-&kp TAB           &kp Q     &kp W         &kp E      &kp R   &kp T     &kp DOWN_ARROW   &kp Y   &kp U     &kp I      &kp O       &kp P          &kp BACKSPACE
+&kp TAB           &kp Q     &kp W         &e_euro    &kp R   &kp T     &kp DOWN_ARROW   &kp Y   &kp U     &kp I      &kp O       &kp P          &kp BACKSPACE
 &kp LEFT_SHIFT    &kp A     &kp S         &kp D      &kp F   &kp G     &kp LEFT_ARROW   &kp H   &kp J     &kp K      &kp L       &ntil          &acc_til
 &kp LEFT_CONTROL  &kp Z     &kp X         &kp C      &kp V   &kp B     &kp RIGHT_ARROW  &kp N   &kp M     &com_semi  &dot_colon  &kp MINUS      &kp ENTER
 &kp C_MUTE        &kp LGUI  &kp LEFT_ALT  &kp SPACE  &qt     &mo 1     &kp ENTER        &mo 2   &sl_pipe  &kp SPACE  &eq_plus    &qmark_iquest
