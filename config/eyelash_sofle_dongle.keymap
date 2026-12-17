@@ -112,13 +112,13 @@
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
 
-        // e (no ctrl) and € (ctrl)
+        // euro
         e_euro: e_euro {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp E>, <&kp RA(N5)>;
 
-            mods = <(MOD_LCTL|MOD_RCTL)>;
+            mods = <(MOD_LALT|MOD_RALT)>;
         };
 
         // . (no shift) and : (shift)
